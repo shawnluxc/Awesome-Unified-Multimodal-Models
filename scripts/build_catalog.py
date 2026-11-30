@@ -15,6 +15,13 @@ TAGS = {"image": "图像", "video": "视频", "audio": "音频与语音",
         "interleaved": "交错序列", "editing": "编辑"}
 
 
+STUDY_TOPICS = {
+    "representation": ("Visual representations and tokenizers", "视觉表征与分词器"),
+    "training": ("Training and transfer", "训练与能力迁移"),
+    "reasoning": ("Interleaved reasoning and inference", "交错推理与推断"),
+}
+
+
 def link(label, url):
     return f"[{label}]({url})"
 
@@ -27,7 +34,7 @@ def validate(data):
     date.fromisoformat(data["updated"])
     families = {item["id"] for item in data["families"]}
     seen_titles, seen_urls, seen_names = set(), set(), set()
-    for p in data["papers"]:
+    for p in data["papers"] + data["studies"]:
         for key in ("name", "title", "venue", "paper", "en", "zh"):
             if not p[key].strip():
                 raise ValueError(f"Missing {key} for {p}")
@@ -36,8 +43,6 @@ def validate(data):
             if value in seen:
                 raise ValueError(f"Duplicate {key}: {p[key]}")
             seen.add(value)
-        if p["family"] not in families or not p["tags"] or set(p["tags"]) - TAGS.keys():
-            raise ValueError(f"Invalid taxonomy for {p['name']}")
         if type(p["year"]) is not int or p["year"] > int(data["updated"][:4]):
             raise ValueError(f"Invalid year for {p['name']}")
         for key in ("paper", "venue_url", "code", "weights"):
@@ -48,6 +53,11 @@ def validate(data):
             raise ValueError(f"Missing publication evidence for {p['name']}")
         if p["venue"] == "arXiv" and not arxiv_number(p):
             raise ValueError(f"Missing arXiv record for {p['name']}")
+    for p in data["papers"]:
+        if p["family"] not in families or not p["tags"] or set(p["tags"]) - TAGS.keys():
+            raise ValueError(f"Invalid model taxonomy for {p['name']}")
+    if {s["topic"] for s in data["studies"]} != set(STUDY_TOPICS):
+        raise ValueError("Unknown or empty research study topic")
     if len(families) != len(data["families"]) or families != {p["family"] for p in data["papers"]}:
         raise ValueError("Missing or repeated family")
 
@@ -116,6 +126,9 @@ def homepage(data, lang):
              f"**{len(ps)} 篇模型论文** · {codes} 篇有作者代码 · {weights} 篇有模型权重")
     lines = ["## " + ("Papers by architecture" if en else "按架构找论文"), "",
              count + " · " + data["updated"], "", *topic_table(data, lang), "", *indexes(data, lang)]
+    label = (f"{len(data['studies'])} companion papers on representation, training and reasoning" if en else
+             f"另读 {len(data['studies'])} 篇视觉表征、训练与推理论文")
+    lines.extend(["", link(label, TREE + "docs/studies")])
     picks = [next(p for p in ps if p["name"] == name) for name in data["reading_picks"]]
     rows = [[link(p["name"], p["paper"]), venue(p), p[lang]] for p in picks]
     lines.extend(["", "## " + ("Recent reading picks" if en else "近期值得读"), "",
@@ -181,6 +194,29 @@ def index_page(data, view):
     return lines
 
 
+def study_guide(studies):
+    lines = ["# Representation, training and reasoning · 视觉表征、训练与推理", "", nav(), "",
+             "These papers study components, training objectives or inference strategies. "
+             "Each work appears once across this guide and the model catalog. "
+             "这里按研究问题收录论文，和主目录中的模型论文分别计数。", "",
+             " · ".join(link(en + " · " + zh, "#study-" + key) for key, (en, zh) in STUDY_TOPICS.items())]
+    for key, (en, zh) in STUDY_TOPICS.items():
+        rows = []
+        for p in studies:
+            if p["topic"] == key:
+                rows.append([link(p["name"], p["paper"]), venue(p), resources(p, "en"),
+                             p["en"] + "<br>" + p["zh"]])
+        lines.extend(["", anchor("study-" + key), "", f"## {en} · {zh}", "",
+                      *table(["Paper", "Venue", "Resources", "Reading note · 阅读笔记"], rows)])
+    lines.extend(["", "## Surveys · 综述", "",
+                  "For a taxonomy of architectures, objectives and representations, read "
+                  + link("Towards Unified Multimodal Large Language Models", "https://aclanthology.org/2026.findings-acl.1853/")
+                  + " (Findings of ACL 2026). For the vision–language literature, see "
+                  + link("Unified Multimodal Understanding and Generation Models", "https://arxiv.org/abs/2505.02567")
+                  + "."])
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if published Markdown is out of date")
@@ -188,7 +224,8 @@ def main():
     data = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
     validate(data)
     data["papers"].sort(key=date_order, reverse=True)
-    outputs = {}
+    studies = sorted(data["studies"], key=date_order, reverse=True)
+    outputs = {"docs/studies/README.md": "\n".join(study_guide(studies)) + "\n"}
     for lang, home, catalog in (("en", "README.md", "docs/catalog/README.md"),
                                 ("zh", "docs/zh/README.md", "docs/zh/catalog/README.md")):
         content = (ROOT / home).read_text(encoding="utf-8")
