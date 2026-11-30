@@ -1,6 +1,6 @@
 # Choosing a benchmark · 评测导航
 
-[English home](../../) · [中文首页](../zh/) · [Model releases / 模型发布](../releases/)
+[English home](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models) · [中文首页](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh) · [Model releases / 模型发布](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/releases)
 
 **Does understanding help generation?** A model can score well on visual questions and text-to-image prompts independently. To test whether it uses what it sees, give it an image and ask for an edit whose intended outcome requires interpreting the scene. To test interleaving, score the order and consistency of the returned text and media as well.
 

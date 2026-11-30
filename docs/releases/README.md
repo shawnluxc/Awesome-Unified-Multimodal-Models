@@ -1,6 +1,6 @@
 # Model releases · 模型发布
 
-[English home](../../) · [中文首页](../zh/) · [All papers with code or weights / 全部实现与权重](../resources/)
+[English home](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models) · [中文首页](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh) · [All papers with code or weights / 全部实现与权重](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/resources)
 
 The examples below distinguish what a paper demonstrated from what the released checkpoint or hosted model can produce. “Video” can mean a recording the model watches, a source of training frames, or a clip that it generates. The direction matters.
 

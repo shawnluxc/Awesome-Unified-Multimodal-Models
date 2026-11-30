@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > **每周更新。** 每周一由 AI 助手核对新增论文、发表渠道、作者代码和模型权重，核实后直接更新公开目录。[查看最近更新](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/commits/main/)
 
-[English](../../) · [按架构找论文](catalog/) · [代码与权重](../resources/) · [模型发布](../releases/) · [评测导航](../benchmarks/)
+[English](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models) · [按架构找论文](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog) · [代码与权重](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/resources) · [模型发布](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/releases) · [评测导航](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/benchmarks)
 
 <!-- catalog:start -->
 
@@ -44,6 +44,6 @@
 | 哪些模型能边写边画，哪些能开口回答？ | 图文交错输出看 [Emu3.5 通用版权重](https://huggingface.co/BAAI/Emu3.5)。给一段视频、用语音回答其中的问题，可以试 [Qwen2.5-Omni](https://github.com/QwenLM/Qwen2.5-Omni)。 |
 | 怎么测出理解和生成确实用到了一起？ | [MME-Unify](https://github.com/MME-Benchmarks/MME-Unify) 提供两者联合的任务。[UniM](https://any2any-mllm.github.io/unim/) 还会检查交错回答的模态顺序，以及文字与生成内容能否连贯衔接。 |
 
-系统梳理这个方向可以读 [Findings of ACL 综述](https://aclanthology.org/2026.findings-acl.1853/)。想比较开放权重和闭源模型，可查[模型发布页](../releases/)，其中注明了各版本能输入、输出什么，以及公开权重与论文演示的差异。
+系统梳理这个方向可以读 [Findings of ACL 综述](https://aclanthology.org/2026.findings-acl.1853/)。想比较开放权重和闭源模型，可查[模型发布页](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/releases)，其中注明了各版本能输入、输出什么，以及公开权重与论文演示的差异。
 
 [补充论文或纠错](../../CONTRIBUTING.md) · [目录数据](../../data/catalog.json)

@@ -5,7 +5,7 @@ Can a model explain what is happening in a photo, edit it when asked, and show t
 > [!IMPORTANT]
 > **Updated weekly.** Every Monday an AI agent checks new papers, publication venues, author code and model releases against primary sources. [See recent changes](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/commits/main/)
 
-[中文首页](docs/zh/) · [Browse papers](docs/catalog/) · [Find code and weights](docs/resources/) · [Model releases](docs/releases/) · [Benchmarks](docs/benchmarks/)
+[中文首页](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh) · [Browse papers](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/catalog) · [Find code and weights](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/resources) · [Model releases](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/releases) · [Benchmarks](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/benchmarks)
 
 <!-- catalog:start -->
 
@@ -44,6 +44,6 @@ Can a model explain what is happening in a photo, edit it when asked, and show t
 | Generate an illustrated answer or a spoken reply | For interleaved text and images, try the general [Emu3.5 checkpoint](https://huggingface.co/BAAI/Emu3.5). For a spoken answer about a video, see [Qwen2.5-Omni](https://github.com/QwenLM/Qwen2.5-Omni). |
 | Evaluate whether the two skills work together | [MME-Unify](https://github.com/MME-Benchmarks/MME-Unify) tests tasks that combine understanding and generation. [UniM](https://any2any-mllm.github.io/unim/) also scores whether the right kinds of media appear in a coherent sequence. |
 
-For a longer introduction, see the [Findings of ACL survey](https://aclanthology.org/2026.findings-acl.1853/). The [release guide](docs/releases/) documents the output capabilities of individual open-weight and hosted models, including differences between a paper and a downloadable checkpoint.
+For a longer introduction, see the [Findings of ACL survey](https://aclanthology.org/2026.findings-acl.1853/). The [release guide](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/releases) documents the output capabilities of individual open-weight and hosted models, including differences between a paper and a downloadable checkpoint.
 
 [Suggest a paper or correct a link](CONTRIBUTING.md) · [Catalog data](data/catalog.json)
