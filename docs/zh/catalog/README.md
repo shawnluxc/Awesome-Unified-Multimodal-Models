@@ -7,9 +7,9 @@
 | 架构方向 | 论文数 | 阅读问题 |
 | :--- | :--- | :--- |
 | [离散视觉词元](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-token) | 63 | 模型怎样用自回归或掩码预测读写视觉词元？ |
-| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 44 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
+| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 46 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
 | [跨模态联合扩散与流模型](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-diffusion) | 15 | 当图像和文字都由去噪或流模型生成时，怎样实现跨模态条件生成？ |
-| [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 33 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
+| [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 34 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
 | [语音与实时多模态对话](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-speech) | 32 | 模型如何听懂声音、感知场景并生成语音回答？ |
 
 **按模态或任务**　[图像](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-image) · [视频](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-video) · [音频与语音](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-audio) · [交错序列](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-interleaved) · [编辑](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-editing)
@@ -165,6 +165,8 @@
 
 | 论文 | 发表渠道 | 复现资源 |
 | :--- | :--- | :--- |
+| [Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model](https://arxiv.org/abs/2612.03216) | arXiv 2026 | [代码](https://github.com/ernie-research/Beers) · [权重](https://huggingface.co/ernie-research/Beers-sft) |
+| [WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation](https://arxiv.org/abs/2612.01618) | arXiv 2026 | [代码](https://github.com/WeChatCV/WeGen2) · [权重](https://huggingface.co/GrayShine/WeGen2) |
 | [Let Vision-Language Models Generate Images through Their Representations](https://arxiv.org/abs/2611.31237) | arXiv 2026 | [代码](https://github.com/the-jb/integral) · [权重](https://huggingface.co/the-jb/Integral-9B) |
 | [HiUni: Harmonizing Understanding and Generation in Shared Visual Space](https://arxiv.org/abs/2611.26107) | arXiv 2026 | [代码](https://github.com/ernie-research/HiUni) · [权重](https://huggingface.co/ernie-research/HiUni) |
 | [UniSpark: Exploring Hybrid Attention for Multimodal Understanding and Generation](https://arxiv.org/abs/2611.16517) | arXiv 2026 | — |
@@ -213,6 +215,8 @@
 <details>
 <summary>逐篇阅读笔记与发布说明</summary>
 
+- **Beers** — 同一权重可读取文字和图像，输出文本回答或直接生成、编辑 RGB 图像。各任务共享 Qwen3-VL 主干，使用内置像素预测头，不依赖独立生成器或 VAE。作者仓库提供训练代码，模型卡附推理代码。
+- **WeGen2** — 非对称 MoT 的同一权重读取文字和参考图，直接生成或编辑 RGB 图像。理解与生成使用不同分支，不依赖外部生图模型或 VAE。公开权重的文字解码与视觉问答仍处于实验阶段，另有可选的提示词增强器。作者发布了推理代码。
 - **Integral** — 融合冻结视觉编码器的多层特征，再在块与块的边界把现有视觉语言模型与生成分支连接起来。
 - **HiUni** — 让理解与生成共享预训练视觉编码器和稠密主干，只在接近输出的位置加入像素扩散头与空间细节通路。
 - **UniSpark** — 将全注意力与线性注意力结合，用于视觉问答、图像编辑和交错图文预测。
@@ -313,6 +317,7 @@
 
 | 论文 | 发表渠道 | 复现资源 |
 | :--- | :--- | :--- |
+| [ThinkerBell: Understanding Before Generation for Track-Conditioned Video Motion Editing](https://arxiv.org/abs/2611.40295) | arXiv 2026 | — |
 | [UMM-JEPA: Generative Pretraining via Masked Next-Scale Representation Prediction for Unified Multimodal Models](https://arxiv.org/abs/2611.18668) | arXiv 2026 | — |
 | [S1-Omni-Image: A Unified Model for Scientific Image Understanding, Generation, and Editing](https://arxiv.org/abs/2606.24441) | arXiv 2026 | [代码](https://github.com/ScienceOne-AI/S1-Omni-Image) · [权重](https://huggingface.co/ScienceOne-AI/S1-Omni-Image) |
 | [UniDDT: Unifying Multimodal Understanding and Generation with Decoupled Diffusion Transformer](https://arxiv.org/abs/2606.16255) | [ECCV 2026](https://eccv.ecva.net/virtual/2026/poster/5824) | [代码](https://github.com/MCG-NJU/UniDDT) · [权重](https://huggingface.co/MCG-NJU/UniDDT) |
@@ -350,6 +355,7 @@
 <details>
 <summary>逐篇阅读笔记与发布说明</summary>
 
+- **ThinkerBell** — 输入原视频、点轨迹和编辑指令；视觉–语言–轨迹推理器为独立的预训练视频扩散生成器提供条件，输出编辑后的视频。理解和生成不共用同一个主干。
 - **UMM-JEPA** — 预训练阶段从粗到细预测连续感知表征，之后再接入像素渲染器完成图像生成。
 - **S1-Omni-Image** — 科学视觉语言模型先理解任务，再用推理隐藏状态引导生成模块绘制科学图示或编辑图像。
 - **UniDDT** — 用噪声视觉 Transformer 和语言模型共享视觉语义，再以独立的扩散解码器和语言解码器分别输出图像与文字。

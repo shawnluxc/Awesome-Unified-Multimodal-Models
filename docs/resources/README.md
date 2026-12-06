@@ -69,6 +69,8 @@ Links point to an author implementation or released model, which can require an 
 
 | Model | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [Beers](https://arxiv.org/abs/2612.03216) | arXiv 2026 | [Code](https://github.com/ernie-research/Beers) | [Weights](https://huggingface.co/ernie-research/Beers-sft) |
+| [WeGen2](https://arxiv.org/abs/2612.01618) | arXiv 2026 | [Code](https://github.com/WeChatCV/WeGen2) | [Weights](https://huggingface.co/GrayShine/WeGen2) |
 | [Integral](https://arxiv.org/abs/2611.31237) | arXiv 2026 | [Code](https://github.com/the-jb/integral) | [Weights](https://huggingface.co/the-jb/Integral-9B) |
 | [HiUni](https://arxiv.org/abs/2611.26107) | arXiv 2026 | [Code](https://github.com/ernie-research/HiUni) | [Weights](https://huggingface.co/ernie-research/HiUni) |
 | [RynnUnify](https://arxiv.org/abs/2610.32965) | arXiv 2026 | [Code](https://github.com/alibaba-damo-academy/RynnUnify) | [Weights](https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Base) |

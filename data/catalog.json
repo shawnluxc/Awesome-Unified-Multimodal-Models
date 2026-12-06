@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "families": [
     {
       "id": "token",
@@ -38,9 +38,9 @@
     }
   ],
   "reading_picks": [
-    "Integral",
-    "RynnUnify",
-    "UniAR"
+    "Beers",
+    "WeGen2",
+    "Integral"
   ],
   "papers": [
     {
@@ -3187,6 +3187,57 @@
       ],
       "en": "The shared backbone trains an image-question-to-text path and a flow-matching image generator. Its reported benchmarks emphasize image generation and reference-guided editing.",
       "zh": "共享主干分别学习看图回答问题和流匹配图像生成；论文的基准结果主要覆盖生成与参考图编辑。"
+    },
+    {
+      "name": "Beers",
+      "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2612.03216",
+      "venue_url": "",
+      "code": "https://github.com/ernie-research/Beers",
+      "weights": "https://huggingface.co/ernie-research/Beers-sft",
+      "family": "hybrid",
+      "tags": [
+        "image",
+        "editing"
+      ],
+      "en": "One checkpoint takes text and images and returns text answers or RGB images, including edits. It shares the Qwen3-VL backbone across tasks and uses an integrated pixel head, not a separate generator or VAE. The author repository includes training code; the model cards include inference code.",
+      "zh": "同一权重可读取文字和图像，输出文本回答或直接生成、编辑 RGB 图像。各任务共享 Qwen3-VL 主干，使用内置像素预测头，不依赖独立生成器或 VAE。作者仓库提供训练代码，模型卡附推理代码。"
+    },
+    {
+      "name": "WeGen2",
+      "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2612.01618",
+      "venue_url": "",
+      "code": "https://github.com/WeChatCV/WeGen2",
+      "weights": "https://huggingface.co/GrayShine/WeGen2",
+      "family": "hybrid",
+      "tags": [
+        "image",
+        "editing"
+      ],
+      "en": "One asymmetrical MoT checkpoint takes text and image references and renders or edits RGB images directly. It has separate understanding and generation branches but no external image generator or VAE. The public checkpoint’s text decoding and visual QA are experimental; the separate prompt enhancer is optional. The release provides inference code.",
+      "zh": "非对称 MoT 的同一权重读取文字和参考图，直接生成或编辑 RGB 图像。理解与生成使用不同分支，不依赖外部生图模型或 VAE。公开权重的文字解码与视觉问答仍处于实验阶段，另有可选的提示词增强器。作者发布了推理代码。"
+    },
+    {
+      "name": "ThinkerBell",
+      "title": "ThinkerBell: Understanding Before Generation for Track-Conditioned Video Motion Editing",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2611.40295",
+      "venue_url": "",
+      "code": "",
+      "weights": "",
+      "family": "modular",
+      "tags": [
+        "video",
+        "editing"
+      ],
+      "en": "Reads a source video, point tracks and an edit instruction; a vision–language–track reasoner conditions a separate pretrained video diffusion generator to produce the edited clip. Understanding and rendering do not share one backbone.",
+      "zh": "输入原视频、点轨迹和编辑指令；视觉–语言–轨迹推理器为独立的预训练视频扩散生成器提供条件，输出编辑后的视频。理解和生成不共用同一个主干。"
     }
   ],
   "studies": [
@@ -3475,6 +3526,71 @@
       "en": "Evaluates a binary visual tokenizer on question answering, synthesis and editing. Distillation and a generative prior train its visual codes.",
       "zh": "通过蒸馏与生成先验训练二进制视觉分词器，并分别验证视觉问答、图像合成与编辑。",
       "topic": "representation"
+    },
+    {
+      "name": "VUM",
+      "title": "VUM: Visual Unified Model for Image Generation and Perception",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2611.40327",
+      "venue_url": "",
+      "code": "https://github.com/WZDTHU/VUM",
+      "weights": "",
+      "topic": "representation",
+      "en": "Studies a shared ViT for image recognition and class-conditioned RGB synthesis. Masking and noising train the same encoder, while separate in-model heads serve reconstruction and denoising. Detection and segmentation use downstream heads; this is not a text–image chat model.",
+      "zh": "研究如何让同一个 ViT 编码器支持图像识别与类别条件的 RGB 生图。掩码和加噪共同训练编码器，内部不同预测头负责重建与去噪。检测、分割使用下游任务头，并非图文对话模型。"
+    },
+    {
+      "name": "CAPD",
+      "title": "Guiding Unified Multimodal Models to Generate Images from Long Prompts",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2612.01985",
+      "venue_url": "",
+      "code": "",
+      "weights": "",
+      "topic": "reasoning",
+      "en": "A training-free inference method uses early visual-token confidence to decide how far to split a long text prompt, then combines the simpler condition with the full prompt to guide image generation with existing weights.",
+      "zh": "用生成前段的视觉词元置信度判断长提示词需要拆到多细，再结合简化条件和完整提示引导生图，无需更新模型权重。"
+    },
+    {
+      "name": "FoLA",
+      "title": "FoLA: Latent Forethought Guides Unified Image Generation",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2611.36426",
+      "venue_url": "",
+      "code": "",
+      "weights": "",
+      "topic": "reasoning",
+      "en": "Alongside a generation LoRA, learns latent tokens that pass the effect of a prompt checklist to BAGEL’s denoiser without decoding the checklist at inference. Studies text-to-image generation, not a separately released understanding model.",
+      "zh": "联合训练生成 LoRA 和潜在词元，让 BAGEL 的去噪器得到提示词核对清单的引导，而推理时不用把清单解码成文字。研究文生图，不另发布视觉理解模型。"
+    },
+    {
+      "name": "ThinkMorph-SSL",
+      "title": "ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks",
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "paper": "https://arxiv.org/abs/2611.32183",
+      "venue_url": "https://www.microsoft.com/en-us/research/publication/thinkmorph-ssl-scaling-interleaved-multimodal-reasoning-with-pretext-tasks/",
+      "code": "",
+      "weights": "",
+      "topic": "reasoning",
+      "en": "First teaches a BAGEL-based model to construct intermediate images from visual pretext tasks, then instruction-tunes it to use those images in interleaved text–image reasoning. One fine-tuned model emits both outputs through BAGEL’s image head and frozen VAE, not an external image generator. Also listed as Pretext Reasoning.",
+      "zh": "先用视觉预训练任务教基于 BAGEL 的模型构造中间图像，再通过指令微调把这些图像用于交错图文推理。同一微调模型输出图与文，沿用 BAGEL 的图像头与冻结 VAE，不调用外部生图模型。会议另用题名 Pretext Reasoning。"
+    },
+    {
+      "name": "TAPD",
+      "title": "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models",
+      "year": 2026,
+      "venue": "arXiv",
+      "paper": "https://arxiv.org/abs/2611.36091",
+      "venue_url": "",
+      "code": "",
+      "weights": "",
+      "topic": "training",
+      "en": "Trains a speech language model to produce text and speech from style-aware prompts. A separate frozen TTS teacher scores the student’s generated audio chunks during training, rather than synthesizing its replies at inference.",
+      "zh": "训练语音语言模型根据带风格要求的提示输出文字和语音。独立的冻结 TTS 教师只在训练时给学生生成的音频分块打分，不在推理时为学生合成语音。"
     }
   ]
 }

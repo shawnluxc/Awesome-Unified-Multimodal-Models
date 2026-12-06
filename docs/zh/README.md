@@ -11,29 +11,29 @@
 
 ## 按架构找论文
 
-**187 篇模型论文** · 149 篇有作者代码 · 135 篇有模型权重 · 2026-11-30
+**190 篇模型论文** · 151 篇有作者代码 · 137 篇有模型权重 · 2026-12-07
 
 | 架构方向 | 论文数 | 阅读问题 |
 | :--- | :--- | :--- |
 | [离散视觉词元](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-token) | 63 | 模型怎样用自回归或掩码预测读写视觉词元？ |
-| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 44 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
+| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 46 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
 | [跨模态联合扩散与流模型](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-diffusion) | 15 | 当图像和文字都由去噪或流模型生成时，怎样实现跨模态条件生成？ |
-| [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 33 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
+| [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 34 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
 | [语音与实时多模态对话](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-speech) | 32 | 模型如何听懂声音、感知场景并生成语音回答？ |
 
 **按模态或任务**　[图像](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-image) · [视频](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-video) · [音频与语音](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-audio) · [交错序列](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-interleaved) · [编辑](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/modalities#tag-editing)
 
 **按首次公开年份**　[2026](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2026) · [2025](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2025) · [2024](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2024) · [2023](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2023) · [2022](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2022) · [2021](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2021) · [2020](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2020)
 
-[另读 22 篇视觉表征、训练与推理论文](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/studies)
+[另读 27 篇视觉表征、训练与推理论文](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/studies)
 
 ## 近期值得读
 
 | 模型 | 发表渠道 | 读什么 |
 | :--- | :--- | :--- |
+| [Beers](https://arxiv.org/abs/2612.03216) | arXiv 2026 | 同一权重可读取文字和图像，输出文本回答或直接生成、编辑 RGB 图像。各任务共享 Qwen3-VL 主干，使用内置像素预测头，不依赖独立生成器或 VAE。作者仓库提供训练代码，模型卡附推理代码。 |
+| [WeGen2](https://arxiv.org/abs/2612.01618) | arXiv 2026 | 非对称 MoT 的同一权重读取文字和参考图，直接生成或编辑 RGB 图像。理解与生成使用不同分支，不依赖外部生图模型或 VAE。公开权重的文字解码与视觉问答仍处于实验阶段，另有可选的提示词增强器。作者发布了推理代码。 |
 | [Integral](https://arxiv.org/abs/2611.31237) | arXiv 2026 | 融合冻结视觉编码器的多层特征，再在块与块的边界把现有视觉语言模型与生成分支连接起来。 |
-| [RynnUnify](https://arxiv.org/abs/2610.32965) | arXiv 2026 | 交错生成语言推理与预测视频片段，用来规划动作并推演视觉结果。 |
-| [UniAR](https://arxiv.org/abs/2606.18249) | [ICML 2026](https://proceedings.mlr.press/v306/peng26k.html) | 共享离散视觉 tokenizer，使自回归模型能直接读取自己生成的图像编码。 |
 
 <!-- catalog:end -->
 
