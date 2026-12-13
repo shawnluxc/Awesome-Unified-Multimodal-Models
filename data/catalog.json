@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "families": [
     {
       "id": "token",
@@ -3238,6 +3238,24 @@
       ],
       "en": "Reads a source video, point tracks and an edit instruction; a vision–language–track reasoner conditions a separate pretrained video diffusion generator to produce the edited clip. Understanding and rendering do not share one backbone.",
       "zh": "输入原视频、点轨迹和编辑指令；视觉–语言–轨迹推理器为独立的预训练视频扩散生成器提供条件，输出编辑后的视频。理解和生成不共用同一个主干。"
+    },
+    {
+      "name": "Fuxi",
+      "title": "Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation",
+      "year": 2026,
+      "paper": "https://arxiv.org/abs/2612.09674",
+      "venue": "arXiv",
+      "venue_url": "",
+      "code": "https://github.com/facebookresearch/fuxi",
+      "weights": "",
+      "en": "One image–text model produces text answers and new or edited images. Role-specific depth mixing and expert pools share the backbone; a jointly trained VAE decodes image latents without a separate image generator. Fuxi-Video is a separately trained extension that reads videos and generates clips.",
+      "zh": "同一个图文模型可输出文字回答、新图及编辑后的图像。不同任务的深度融合与专家池共用骨干；图像潜变量由联合训练的 VAE 解码，不调用独立生图模型。读视频与生成视频片段由另行训练的 Fuxi-Video 扩展验证。",
+      "family": "hybrid",
+      "tags": [
+        "image",
+        "video",
+        "editing"
+      ]
     }
   ],
   "studies": [
@@ -3591,6 +3609,32 @@
       "topic": "training",
       "en": "Trains a speech language model to produce text and speech from style-aware prompts. A separate frozen TTS teacher scores the student’s generated audio chunks during training, rather than synthesizing its replies at inference.",
       "zh": "训练语音语言模型根据带风格要求的提示输出文字和语音。独立的冻结 TTS 教师只在训练时给学生生成的音频分块打分，不在推理时为学生合成语音。"
+    },
+    {
+      "name": "IRIS-OPD",
+      "title": "Unifying Expert Distillation for Multimodal Understanding and Generation",
+      "year": 2026,
+      "paper": "https://arxiv.org/abs/2612.06875",
+      "venue": "arXiv",
+      "venue_url": "",
+      "code": "https://github.com/Lqf-HFNJU/IRIS-OPD",
+      "weights": "",
+      "en": "Task-specific teachers supervise the student’s own sampled responses or flow trajectories during training only. One tuned BAGEL reads text and images and emits text answers and new or edited images using its own image head and frozen VAE. The linked code supports training and evaluation.",
+      "zh": "不同任务的教师仅在训练时监督学生自己采样的回答或流轨迹。一个微调后的 BAGEL 读取图文，通过自身图像头和冻结 VAE 输出文字回答、新图或编辑结果。链接含训练及评测代码。",
+      "topic": "training"
+    },
+    {
+      "name": "Unified Continuous Diffusion",
+      "title": "Unified Continuous Diffusion for Multimodal Modeling",
+      "year": 2026,
+      "paper": "https://arxiv.org/abs/2612.06732",
+      "venue": "arXiv",
+      "venue_url": "",
+      "code": "",
+      "weights": "",
+      "en": "Tests a single shared denoiser for image–text inputs, text answers or captions, and text-to-image generation, versus discrete-diffusion and autoregressive text objectives. Frozen text and image codecs map the latent outputs back to tokens and pixels; no separate image generator is called.",
+      "zh": "用一个共享去噪模型处理图文输入，生成文本回答、图像描述或按文字生图，并对照离散扩散与自回归文本目标。冻结的文本和图像编解码器恢复词元与像素，不调用独立生图模型。",
+      "topic": "training"
     }
   ]
 }

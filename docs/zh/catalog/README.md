@@ -7,7 +7,7 @@
 | 架构方向 | 论文数 | 阅读问题 |
 | :--- | :--- | :--- |
 | [离散视觉词元](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-token) | 63 | 模型怎样用自回归或掩码预测读写视觉词元？ |
-| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 46 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
+| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 47 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
 | [跨模态联合扩散与流模型](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-diffusion) | 15 | 当图像和文字都由去噪或流模型生成时，怎样实现跨模态条件生成？ |
 | [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 34 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
 | [语音与实时多模态对话](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-speech) | 32 | 模型如何听懂声音、感知场景并生成语音回答？ |
@@ -165,6 +165,7 @@
 
 | 论文 | 发表渠道 | 复现资源 |
 | :--- | :--- | :--- |
+| [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](https://arxiv.org/abs/2612.09674) | arXiv 2026 | [代码](https://github.com/facebookresearch/fuxi) |
 | [Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model](https://arxiv.org/abs/2612.03216) | arXiv 2026 | [代码](https://github.com/ernie-research/Beers) · [权重](https://huggingface.co/ernie-research/Beers-sft) |
 | [WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation](https://arxiv.org/abs/2612.01618) | arXiv 2026 | [代码](https://github.com/WeChatCV/WeGen2) · [权重](https://huggingface.co/GrayShine/WeGen2) |
 | [Let Vision-Language Models Generate Images through Their Representations](https://arxiv.org/abs/2611.31237) | arXiv 2026 | [代码](https://github.com/the-jb/integral) · [权重](https://huggingface.co/the-jb/Integral-9B) |
@@ -215,6 +216,7 @@
 <details>
 <summary>逐篇阅读笔记与发布说明</summary>
 
+- **Fuxi** — 同一个图文模型可输出文字回答、新图及编辑后的图像。不同任务的深度融合与专家池共用骨干；图像潜变量由联合训练的 VAE 解码，不调用独立生图模型。读视频与生成视频片段由另行训练的 Fuxi-Video 扩展验证。
 - **Beers** — 同一权重可读取文字和图像，输出文本回答或直接生成、编辑 RGB 图像。各任务共享 Qwen3-VL 主干，使用内置像素预测头，不依赖独立生成器或 VAE。作者仓库提供训练代码，模型卡附推理代码。
 - **WeGen2** — 非对称 MoT 的同一权重读取文字和参考图，直接生成或编辑 RGB 图像。理解与生成使用不同分支，不依赖外部生图模型或 VAE。公开权重的文字解码与视觉问答仍处于实验阶段，另有可选的提示词增强器。作者发布了推理代码。
 - **Integral** — 融合冻结视觉编码器的多层特征，再在块与块的边界把现有视觉语言模型与生成分支连接起来。

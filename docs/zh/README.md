@@ -11,12 +11,12 @@
 
 ## 按架构找论文
 
-**190 篇模型论文** · 151 篇有作者代码 · 137 篇有模型权重 · 2026-12-07
+**191 篇模型论文** · 152 篇有作者代码 · 137 篇有模型权重 · 2026-12-14
 
 | 架构方向 | 论文数 | 阅读问题 |
 | :--- | :--- | :--- |
 | [离散视觉词元](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-token) | 63 | 模型怎样用自回归或掩码预测读写视觉词元？ |
-| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 46 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
+| [连续视觉表征与混合架构](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-hybrid) | 47 | 文本预测和视觉生成怎样在不同目标或专家分支之间共享上下文？ |
 | [跨模态联合扩散与流模型](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-diffusion) | 15 | 当图像和文字都由去噪或流模型生成时，怎样实现跨模态条件生成？ |
 | [语言模型与生成解码器](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-modular) | 34 | 语言模型把什么表征传给专用解码器来还原图像或其他模态？ |
 | [语音与实时多模态对话](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/zh/catalog#family-speech) | 32 | 模型如何听懂声音、感知场景并生成语音回答？ |
@@ -25,7 +25,7 @@
 
 **按首次公开年份**　[2026](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2026) · [2025](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2025) · [2024](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2024) · [2023](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2023) · [2022](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2022) · [2021](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2021) · [2020](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/years#year-2020)
 
-[另读 27 篇视觉表征、训练与推理论文](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/studies)
+[另读 29 篇视觉表征、训练与推理论文](https://github.com/shawnluxc/Awesome-Unified-Multimodal-Models/tree/main/docs/studies)
 
 ## 近期值得读
 

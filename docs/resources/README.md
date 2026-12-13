@@ -69,6 +69,7 @@ Links point to an author implementation or released model, which can require an 
 
 | Model | Venue | Code | Weights |
 | :--- | :--- | :--- | :--- |
+| [Fuxi](https://arxiv.org/abs/2612.09674) | arXiv 2026 | [Code](https://github.com/facebookresearch/fuxi) | — |
 | [Beers](https://arxiv.org/abs/2612.03216) | arXiv 2026 | [Code](https://github.com/ernie-research/Beers) | [Weights](https://huggingface.co/ernie-research/Beers-sft) |
 | [WeGen2](https://arxiv.org/abs/2612.01618) | arXiv 2026 | [Code](https://github.com/WeChatCV/WeGen2) | [Weights](https://huggingface.co/GrayShine/WeGen2) |
 | [Integral](https://arxiv.org/abs/2611.31237) | arXiv 2026 | [Code](https://github.com/the-jb/integral) | [Weights](https://huggingface.co/the-jb/Integral-9B) |
